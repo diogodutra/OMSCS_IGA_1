@@ -1,0 +1,47 @@
+Instructions
+
+For the graded problems, you can use the algorithms from class as black-boxes without further explanation. They are as follows:
+
+Depth-First Search (DFS)
+Topological Sort
+Strongly Connected Components (SCC)
+Breadth-First Search (BFS)
+Dijkstra's
+Bellman-Ford (BF)
+Floyd-Warshall (FW)
+Kruskal's
+Prim's
+Ford-Fulkerson (FF)
+Edmonds-Karp (EK)
+2-SAT
+When using a black-box, make sure you clearly describe which input you are passing into it and how you use the output or take advantage of the data structures created by the algorithm. To receive full credit, your solution must:
+
+Include the description of your algorithm in words (no pseudocode!).
+
+Explain the correctness of your design.
+
+State and analyze the running time of your design (you can cite and use the running time of black-boxes without further explanations).
+
+Black boxes must be used without modification.
+
+Example: I take the input graph G, I first find the vertex with largest degree, call it v*. I take the complement of the graph G, call it G'. Run Dijkstra’s algorithm on G' with s = v* and then I get the array dist[v] of the shortest path lengths from s to every other vertex in the graph G'. I square each of these distances and return this new array.
+
+We don’t want you to go into the details of these algorithms and tinker with it, just use it as a black-box as shown with Dijkstra’s algorithm above.
+
+Practice Problems (do not turn in)
+
+[DPV] Problem 3.3 (Topological ordering example)
+
+[DPV] Problem 3.4 (SCC algorithm example)
+
+[DPV] Problem 3.5 (Reverse of graph)
+
+[DPV] Problem 3.15 (Computopia)
+
+Graded Problem
+
+Let G=(V,E) be a directed graph. A vertex v is well connected if for every vertex w in the graph, there is a path from v to w, or there is a path from w to v (both may exist, but at least one must be present).
+
+Design an algorithm that returns a well connected vertex, if such a vertex exists, and returns no otherwise.
+
+This tool was successfully loaded in a new browser window. Reload the page to access the tool again.

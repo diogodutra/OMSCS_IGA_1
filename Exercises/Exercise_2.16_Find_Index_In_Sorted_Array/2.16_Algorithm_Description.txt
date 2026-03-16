@@ -1,0 +1,32 @@
+(a) To find an integer x in a sorted array of integers with infinite elements A[.], which eventually will be filled with `inf` values representing positive infinity, we follow a 2 phases approach, both loosely inspired on binary search.
+
+Initially, we address some base cases by returning: -1 (ie: element not found) if A is empty; and -1 if x is equal to `inf`. Also, we manually check the first 2 elements if applicable, meaning that we return: 1 if A[1] equals x; then -1 if A length is only 1 element; 2 if A[2] equals x regardless of A length.
+
+Then, we set initial values of helper indices i=2, j=1 and j_min=1.
+
+Now, we can start the recursive process of 1st phase as follows. At every recursion, we repeatedly save the current value of i on both j and j_min and then double i until A[i] is no longer smaller than x. At this moment, if A[i] is equal to x then interrupt all and return i. Otherwise, we move on to the 2nd phase.
+
+The 2nd phase keeps i frozen as the upper bound range, while we move the indices j and j_min as lower bounds. At every recursion, we repeatedly copy the value of j into j_new and update j to the average of j and i (rounding integer down) if A[j] is smaller than x. However, we interrupt all recursions and return -1 if the new value of j equals its previous value. We also interrupt this recursions and return j if at ay time A[j] equals v. Otherwise, if A[j] is not smaller than x then we update j to average of j and j_min but keeping j_new unchanged. Similarly, this last scenario also gets all recursions interrupted if A[j] equals v (returning j) or if j equals j_min (returning -1).
+
+By the end of all recursions, the final return will the the index of the element `x` in the array `A` or -1 if not present.
+
+(b) This algorithm works because it recursively sets j_new and i as the left and right bounds of range where x should be within, guaranteeing that j_new never crosses the index of x and i crosses it exactly once. In the 1st phase we expand the range by moving i to the right. In the 2nd phase we decrease the range by moving j_min to the right and j either left or right. Even though j may cross index of x many times, we leverage the comparison of A[j] against x to carefully update either j_min to the right without crossing index of x, or j to the left without crossing j under j_min. Eventually, j will either arrive to A[j] equals x; or gets so close to j_min or i that can't get updated anymore, so we consider `x` not found in A.
+
+(c) The 1st phase of recursively double i is O(log(n)). The 2nd phase of recursively moving j either left or right is also O(log(n)) since we update it as either average of itself with i or itself with j_min. Therefore, the worst total runtime is O(log(n)).
+
+
+
+
+
+
+(a) The solution consists of two distinct phases: finding a boundary and then performing a constrained search.
+
+Phase 1: Boundary Discovery. Start at index 1 and check if it matches `x`. If not, repeatedly double the current index (1, 2, 4, 8, ...) until an index `i` is reached such that A[i] equals x or A[i] equals infinity. This provides an upper bound `i` and a lower bound `i/2`.
+
+Phase 2: Constrained Binary Search. Once the bounds are established, perform a modified Binary Search on the subarray from low index i/2 to high i.
+- Base Case: if low > high, the element `x` does not exist; return -1.
+- Recursive Step: calculate the midpoint. If A[mid] equals x, return the index. If A[mid] is greater than x (including the case where A[mid] equals infinity), recurse on the left half. If A[mid] is smaller than x, recurse on the right half.
+
+(b) The algorithm is correct because the array is sorted. In Phase 1, by doubling the index, we are guaranteed to eventually overstep the position of `x` (if it exists) or hit the infinity padding. Because A[i/2] < x and A[i] > x, the target must reside within that specific range. Phase 2 leverages the "Binary Search" black box. Since we have a defined low and high indices, the standard logic of Binary Search applies: we discard half the search space in each step based on the comparison with `x`, eventually narrowing down to the exact index or proving its absence. The infinity values do not break the logic because they are treated as values greater than `x`, correctly guiding the binary search to the left.
+
+(c) The total runtime is the sum of Phase 1 and Phase 2. Let `n` be the index of the last integer before the infinity values. Phase 1: we double the index `k` times until 2^k >= n. This takes O(log(n)) steps to find the range. Phase 2: we perform a Binary Search on a range of size 2^k - 2^(k-1), which is 2^(k-1). The complexity of Binary Search on a range of size R is O(log(R)). Since R is approximatedely n, this step is O(log(n)). Total worst runtime: O(log(n)) + O(log(n)) = O(log(n)).

@@ -1,0 +1,19 @@
+Tim's Woot-Off Mistake
+Your head TA Tim has decided to hang up his podcasting dreams and take a second job working at a Woot distribution center. Unfortunately for him, they've just announced a Woot-OffLinks to an external site. and things are about to get very busy.
+
+As part of this special event, n products from inventory were selected to hype up. Each product i has a weight W[i] and sells for P[i].
+
+Due to 98% of Woot's developers being reallocated to rewriting ELIZA in Rust, the Executive Management Team decided to make this their first-ever Regionalized Woot-Off, relying on in-person sales.
+
+They identified the m top cities most likely to have buyers who still know about Woot, with plans to send a single loaded trailer to each city, with each trailer j having a hauling capacity of C[j].
+
+To everyone's surprise, the same Executive Managment Team would like to ensure that they're getting the maximum profit in each city during this event, and assures Tim (and the rest of the packagers) that "everything will sell!" and this will "totally be worth the extra hours!". A pizza party is planned for after the event.
+
+Example: Given W = [1, 2, 3], P = [4, 9, 6], and C = [2, 3, 5], then the total profit is 44 and the maximum profit for each city is 9, 13, and 22.
+
+Develop an efficient dynamic programming algorithm to obtain the total profit along with the maximum profit for each city.
+
+Notes:
+
+You may assume Woot has at least 1 product to sell and 1 city to sell to.
+Implement your algorithm for solving this problem in cs6515_woot_off.py.

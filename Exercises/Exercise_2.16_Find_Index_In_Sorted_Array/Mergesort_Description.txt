@@ -1,0 +1,29 @@
+mergesort.
+
+
+(a) The MergeSort algorithm follows a Divide-and-Conquer approach by: firstly splitting the input array in two halves; secondly recursively calling MergeSort twice (one for every half); and finally merging these two now-sorted-halves into a single sorted array by comparing their first non-merged elements. The recursion branches down to the trivial base case where the array length is one, in which the output must be identical to the input. The final result will be another array of same size as input but with sorted elements.
+
+(b) This algorithm works because: it is guaranteed that the output length is the same as the input length, as at every recursion we split in two halves and then we merge the same halves back again; and the final return will contain sorted elements because the merge in every recursion asserts so.
+
+(c) T(n) = 2*T(n/2) + O(n) , by Master Theorem: T(n) = O(nlog(n))
+
+Each recursion step:
+- split in 2 halves and copying the result into a new array: O(n)
+- recursively call mergesort twice, once for each half: 2 * T(n/2)
+- merging the two halves in sorted elements: O(n+n)=O(n)
+Therefore, each recursion step has cost T(n)=2*T(n/2)+O(n)
+By the Master Theorem, logb(a)=1 which means that all recursions have same runtime, so T(n) = O(nlog(n)) 
+
+
+
+
+(a) To sort an array using MergeSort, first check the size of the input. If the array contains only one element, it is already sorted; return it immediately as the base case. For larger arrays, find the midpoint and divide the array into a left half and a right half. Recursively apply this sorting process to both the left and right halves. Once the two recursive calls return, combine the two sorted halves into a single sorted list. This is done by comparing the smallest remaining element of each half and picking the smaller of the two to place into the new array. Continue this comparison until all elements from both halves have been integrated. Finally, return the complete, merged array.
+
+(b) The algorithm is correct because it breaks the problem down until it reaches the base case of a single-element array, which is sorted by definition. The "Merge" step maintains this sorted property: by always comparing the smallest available elements from two already-sorted sub-arrays, we ensure that the next element added to our combined list is the smallest possible choice from the remaining set. Through induction, if the two halves are sorted, the merging process will result in a fully sorted combined array. The problem space gets smaller each round because the array is halved, ensuring we eventually hit the base case.
+
+(c) T(n) = 2T(n/2) + O(n)
+Dividing the array: Finding the midpoint and splitting takes O(n) time (to copy elements into new sub-arrays).
+Recursive calls: There are two recursive calls, each processing half of the input, represented by 2T(n/2).
+Merging: The merge step iterates through all $n$ elements once to compare and place them in order, taking O(n) time.
+Using the Master Theorem, where a=2, b=2, and f(n)=n. Since log_b(a) = log_2(2) = 1 and f(n) = n^1, we fall into the case where the work at each level is equal.
+Final Runtime: O(n log n)

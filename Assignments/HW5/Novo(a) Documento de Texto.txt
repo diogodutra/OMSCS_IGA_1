@@ -1,0 +1,5 @@
+Algorithm Description
+1. Condense the Graph: First, run the Strongly Connected Components (SCC) algorithm on the input graph G=(V,E)
+2. Construct the DAG: Create a new directed acyclic graph G'=(V', E'), where each of its vertices represents one of the SCCs found in the previous step. 
+3. Sort: Perform a Topological Sort on G'. Let the resulting ordered list of SCCs be S'1, S'2, ..., S'k.
+4. Check for Check for a Hamiltonian Path: Check if there is a directed edge in $G_{SCC}$ between every consecutive pair of vertices in the topological order (i.e., is there an edge $(S_i, S_{i+1})$ for all $1 \le i < k$?).If yes: Every vertex inside the first SCC ($S_1$) is a well-connected vertex. Pick any $v \in S_1$ and return it.If no: Return "no".

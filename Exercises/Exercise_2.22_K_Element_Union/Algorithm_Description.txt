@@ -1,0 +1,29 @@
+(a) The solution consists of two phases, heavily inspired by mergeSort but adapted to work with an array of non-ordered elements.
+
+In the first Divide phase, we keep recursively splitting the input vector into 2 halves until it is reduced down to a single element. In this edge case, the majority is the single element. Also, we keep track of a counter of elements that in this case is just 1 for the single element.
+
+In the second Merge phase, we sum the two counters (one from each half) and use the two majorities (one from each half) to check for the majority of the merged array. The merged majority will be the majority from one of the halves, whichever count is greater than half of merged array length. If a half majority is non-existent, ignore it. The merged majority is non-existent for all other left cases.
+
+(b) This solution works because it starts from base cases comprised of a single element, which solution is trivial. Then, it keeps track of a counter of elements during the merge step by considering the counter of each half. There is no possibility of a merged majority emerging from two halves that have no majority on their own, since the merged length i doubled in relation to the halves length. The merged majority may have a new majority, though, which can be only one of the majorities from the halves; the only way to check it is to use the counter to check if such majority candidate has count larger than half of the merged array.
+
+(c) Considering that the original input has size n, then the 1st phase is T(n) = 2T(n/2) + O(1). 2T(n/2) comes from calling two recursions, one for each half of the original input space. O(n) comes from adding two counters, as the worst case scenario would be to create iterate over n elements in the counter, each containing a count of 1 element.
+
+Applying the Master Theorem, n^(log_b(a)) = n^(log_2(2)) = 1 = n^1, so we fall in the case which all levels of recursion contain same runtime. Therefore, T(n)=O(n*log(n)).
+
+
+
+
+
+
+
+(a) The solution consists of two phases, heavily inspired by mergeSort but adapted to work with an array of non-ordered elements.
+
+In the first Divide phase, we recursively split the input vector A into 2 halves Aleft and Aright until it is reduced down to a single element. In this edge case, the majority is the single element.
+
+In the Conquer phase, we find the majority of A by considering the two majorities from Aleft and Aright as candidates, Mleft and Mright. If Mleft is equal to Mright then A majority is such element. Otherwise, we must iterate over A and count occurrences of Mleft and Mright. If any of them is valid and counts more than half the length of the input array, then this is the input A majorit. Otherwise, it is non-existent.
+
+(b) This solution works because it starts from base cases comprised of a single element, which solution is trivial. Then, it keeps track of a counter of elements during the merge step by considering the counter of each half. There is no possibility of a merged majority emerging from two halves that have no majority on their own, since the merged length i doubled in relation to the halves length. The merged majority may have a new majority, though, which can be only one of the majorities from the halves; the only way to check it is to use the counter to check if such majority candidate has count larger than half of the merged array.
+
+(c) Considering that the original input has size n, then runtime cost is T(n) = 2T(n/2) + O(n). 2T(n/2) comes from calling two recursions, one for each half of the original input space. O(n) comes the worst case of iterating over A when merging the two halves.
+
+Applying the Master Theorem, n^(log_b(a)) = n^(log_2(2)) = n^1, so we fall in the case which all levels of recursion contain same runtime. Therefore, T(n)=O(n*log(n)).

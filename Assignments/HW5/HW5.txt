@@ -1,0 +1,17 @@
+Algorithm Description
+1. Condense the Graph: First, run the Strongly Connected Components (SCC) algorithm on the input graph G=(V,E).
+2. Construct the DAG: Create a new directed acyclic graph G'=(V', E'), where each of its vertices represents one of the SCCs found in the previous step. 
+3. Sort: Perform a Topological Sort on G'. Let the resulting ordered list of SCCs be S'1, S'2, ..., S'k.
+4. Check Path: Run DFS to find if there is a path from S'1 to all other SCCs from S'2 to S'k. If yes: every vertex inside S'1 is a well-connected vertex, so return any. If no: return "no".
+
+
+Explanation of Correctness
+A vertex v is well-connected if for every w, there is a path v to w OR w to v. This condition is equivalent to saying that in the condensed DAG G' topologically sorted, a well-connected vertex must lie in a source SCC S'1. Also, there must be a path from S'1 to all other S'i 2<=i<=k. If such a path exists, then any vertex in source S'1 has a path to all SCCs. Considering every w must be in exactly one SCC, then v in S'1 have a path to any w. Therefore, v is well-connected to every w. Why does the absence of a edge mean "no"? If there is no path between S'1 and any S'i then there is a set of vertices w inside S'i that has no path to the source S'1. And considering that S' is a condensed DAG, then there is no path between any vertex in source S'1 and any vertex in S'i. Therefore, if DFS fails then there exists some SCC unreachable from the source. And because the source has no incoming edges, there is also no path from that SCC back to the source. So, there is no well-connected vertex.
+
+Running Time Analysis
+The total complexity is dominated by the linear time graph algorithms:
+- SCC Algorithm: O(n + m) using Tarjan's or Kosaraju's.
+- Building G': O(n + m).
+- Topological Sort: O(n' + m'), which is bounded by O(n + m)
+- Edge Verification: in the worst scenario we visit all V' and E' to check if the source S'1 has a path to all other SCC from S'2 to S'k, which takes at most $O(n' + m')
+- Total Time Complexity: $O(n + m)

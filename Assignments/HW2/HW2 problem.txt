@@ -1,0 +1,32 @@
+Suggested reading
+
+Chapter 2 [DPV]
+
+Practice Problems (do not turn in)
+
+[DPV] Problem 2.1 (Practice fast multiplication)
+
+[DPV] Problem 2.5 (Solving recurrence)
+
+[DPV] Problem 2.16 (infinite array)
+
+[DPV] Problem 2.23 (majority element)
+
+(Binary search modified)* Design an O(log(n)) algorithm to find the smallest missing natural number in a given sorted array of length n. The given array only has distinct natural numbers. For example, the smallest missing natural number from A = [3, 4, 5] is 1, and from A = [1, 3, 4, 6] is 2.
+
+For the practice problems, your solution (which does not need to be turned in) should be in the D&C format: describe your algorithms in words, justify the correctness of the approach, and analyze the run time.
+Graded Problem
+
+Let 
+ be an array representing the projected total revenue generated through day i from running a digital advertising campaign. Additionally, let 
+ be an array representing the projected operating cost of keeping the campaign active on day i.
+
+
+You are hired to launch one campaign starting on day i and end it on a future day j. The total profit from this campaign period is defined as
+
+.
+
+
+That is, the profit is the difference between the revenue at the end of the campaign and the revenue at the start, minus the operating costs incurred while the campaign was running.
+
+Design a divide and conquer algorithm to find indices i and j that maximize the profit.

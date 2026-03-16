@@ -1,0 +1,48 @@
+Select each question to review feedback and grading details.
+Student
+Diogo Peligrinelli Dutra
+Total Points
+8 / 20 pts
+
+Question 1
+Marketing Campaign
+8 / 20 pts
+Grading comment:
+(a) Algorithm [12 Points]
+
+applied rubric item
+− 2 pts
+Grading comment:
+(a) Missing or incorrect base case
+
+ 1 Annotation
+applied rubric item
+− 2 pts
+Grading comment:
+(a) Missing or incorrect return statement
+
+ 1 Annotation
+applied rubric item
+− 4 pts
+Grading comment:
+(a) During recursion, cross profit is not properly calculated/tracked
+
+ 1 Annotation
+Grading comment:
+(b) Correctness Justification [4 Points]
+
+applied rubric item
+− 2 pts
+Grading comment:
+(b) Does not describe why a cross profit check is necessary
+
+ 1 Annotation
+Grading comment:
+(c) Runtime Analysis [4 Points]
+
+applied rubric item
+− 2 pts
+Grading comment:
+(c) Correct but missing analysis
+
+ 1 Annotation
